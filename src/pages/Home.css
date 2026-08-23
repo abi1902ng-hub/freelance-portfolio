@@ -1,0 +1,254 @@
+.hero {
+  padding-top: 56px;
+  padding-bottom: 40px;
+  position: relative;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 60px;
+  align-items: center;
+  min-height: 62vh;
+}
+
+.hero-copy {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.hero-copy.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-heading {
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.hero-desc {
+  margin-top: 26px;
+  max-width: 460px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 34px;
+}
+
+.hero-visual {
+  position: relative;
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition: opacity 0.8s ease 0.15s, transform 0.8s ease 0.15s;
+}
+
+.hero-visual.is-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.mockup-card {
+  background: linear-gradient(165deg, rgba(28, 22, 48, 0.9), rgba(10, 9, 18, 0.9));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 40px 70px -30px rgba(124, 58, 237, 0.45);
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+}
+
+.mockup-topbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mockup-topbar span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.mockup-tabs {
+  display: flex;
+  gap: 16px;
+  margin-left: 18px;
+}
+
+.mockup-tabs em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.mockup-body {
+  padding: 56px 32px 80px;
+}
+
+.mockup-label {
+  font-size: 13px;
+  color: var(--text-faint);
+  margin-bottom: 6px;
+}
+
+.mockup-title {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mock-arrow-1 {
+  position: absolute;
+  top: -34px;
+  left: -18px;
+  width: 88px;
+  height: 46px;
+  transform: scaleX(-1);
+  z-index: 2;
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 22px;
+  color: var(--accent-2);
+  animation: sparklePulse 2.4s ease-in-out infinite;
+}
+
+.sparkle-1 {
+  bottom: 18px;
+  right: -6px;
+}
+
+@keyframes sparklePulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.highlights {
+  margin-top: 64px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.highlight {
+  background: var(--bg-soft);
+  padding: 22px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.highlight-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--accent-2);
+}
+
+.highlight-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.highlight-desc {
+  font-size: 12.5px;
+  margin-top: 2px;
+  color: var(--text-faint);
+}
+
+.scroll-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 48px auto 0;
+  font-size: 12px;
+  color: var(--text-faint);
+  width: fit-content;
+}
+
+.scroll-dot {
+  width: 22px;
+  height: 34px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  position: relative;
+}
+
+.scroll-dot::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--accent-2);
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: scrollDot 1.8s ease infinite;
+}
+
+@keyframes scrollDot {
+  0% { top: 6px; opacity: 1; }
+  70% { top: 20px; opacity: 0; }
+  100% { top: 6px; opacity: 0; }
+}
+
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .hero-visual {
+    order: -1;
+  }
+  .highlights {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .highlights {
+    grid-template-columns: 1fr;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-actions .btn {
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy, .hero-visual {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .sparkle, .scroll-dot::after {
+    animation: none;
+  }
+}

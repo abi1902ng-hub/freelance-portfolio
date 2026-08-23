@@ -1,0 +1,34 @@
+.drawn-arrow {
+  color: var(--accent-2);
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.drawn-arrow path {
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.drawn-arrow.is-drawn path {
+  stroke-dashoffset: 0 !important;
+}
+
+.drawn-arrow .arrow-head {
+  opacity: 0;
+  transition: opacity 0.3s ease 0.9s;
+}
+
+.drawn-arrow.is-drawn .arrow-head {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawn-arrow path {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+  .drawn-arrow .arrow-head {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}

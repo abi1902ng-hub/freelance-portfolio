@@ -1,0 +1,154 @@
+.about {
+  padding: 56px 0 40px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.about-copy {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.about-copy.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-heading {
+  margin-top: 18px;
+  font-size: clamp(34px, 4.6vw, 48px);
+  font-weight: 800;
+}
+
+.about-lead {
+  margin-top: 22px;
+  font-size: 17px;
+  color: var(--text);
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+.about-body {
+  margin-top: 16px;
+  font-size: 15.5px;
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+.traits {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 480px;
+}
+
+.trait {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.trait-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.trait-desc {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+
+.about-visual {
+  position: relative;
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition: opacity 0.8s ease 0.15s, transform 0.8s ease 0.15s;
+}
+
+.about-visual.is-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.about-photo-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  aspect-ratio: 4 / 3.4;
+}
+
+.about-photo-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 60% at 70% 20%, rgba(199, 166, 255, 0.45), transparent 65%),
+    linear-gradient(160deg, #1c1630, #0b0a14 70%);
+}
+
+.about-photo-frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.code-glyph {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 24px rgba(139, 92, 246, 0.3));
+}
+
+.about-caption {
+  margin-top: 18px;
+  font-family: var(--font-hand);
+  font-size: 22px;
+  color: var(--accent-2);
+  text-align: right;
+}
+
+.about-doodle {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  top: -22px;
+  right: -10px;
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .about-visual {
+    order: -1;
+  }
+  .about-caption {
+    text-align: left;
+  }
+}
+
+@media (max-width: 520px) {
+  .traits {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-copy, .about-visual {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
